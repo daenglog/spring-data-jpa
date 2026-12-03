@@ -1,0 +1,16 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk21
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - "${HOST_JENKINS_HOME}:/var/jenkins_home"
+    links:
+      - worker-1
+
+  worker-1:
+    image: jenkins/ssh-agent:latest-jdk21
+    volumes:
+      - "${HOST_JENKINS_WORKER_1}:/home/jenkins"
+    environment:
+      JENKINS_AGENT_SSH_PUBKEY: "${JENKINS_AGENT_SSH_PUBKEY}"
