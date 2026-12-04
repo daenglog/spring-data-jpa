@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:h2:tcp://localhost/~/tools/db/datajpa
+    url: 'jdbc:h2:mem:datajpa;DB_CLOSE_DELAY=-1'
     username: sa
     password:
     driver-class-name: org.h2.Driver
