@@ -36,6 +36,8 @@ jobs:
           distribution: 'temurin'
 
       - name: Build with Gradlew
+        env:
+          SPRING_DATASOURCE_URL: 'jdbc:h2:mem:datajpa;DB_CLOSE_DELAY=-1'
         run: ./gradlew clean test bootJar
 
       - name: Add version
