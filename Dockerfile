@@ -1,9 +1,8 @@
 FROM eclipse-temurin:21-jre-noble
 LABEL maintainer="sdy"
 
-ARG JAR_FILE=build/libs/data-jpa-main.jar
-
-ENV CUSTOM_NAME default
+ARG JAR_FILE
+ENV CUSTOM_NAME=default
 
 COPY ${JAR_FILE} app.jar
 
